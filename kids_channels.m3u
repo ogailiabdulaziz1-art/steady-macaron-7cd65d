@@ -1,0 +1,13 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="" tvg-name="Cartoon Network Arabic" group-title="Kids",Cartoon Network Arabic
+https://vsd123.okcdn.ru/hls/7724315052618.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Spacetoon" group-title="Kids",Spacetoon
+https://shahitv.com/live/spacetoon.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="MBC 3" group-title="Kids",MBC 3
+https://shahitv.com/live/mbc3.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Majid Kids" group-title="Kids",Majid Kids
+https://ssh101.akamaized.net/hls/live/2043642/majid/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Ajyal TV" group-title="Kids",Ajyal (Saudi)
+https://ssh101.akamaized.net/hls/live/2043642/ajyal/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="AD Kids" group-title="Kids",Abu Dhabi Kids
+https://admdn1.akamaized.net/hls/live/2014163/adkids/playlist.m3u8

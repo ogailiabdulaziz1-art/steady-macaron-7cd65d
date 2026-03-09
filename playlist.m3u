@@ -1,0 +1,13 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="" tvg-name="Saudi TV 1" group-title="Saudi Arabia",Saudi TV 1
+https://ssh101.akamaized.net/hls/live/2043642/saudi1/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Saudi News" group-title="Saudi Arabia",Saudi News
+https://ssh101.akamaized.net/hls/live/2043642/saudinews/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Saudi Sport 1" group-title="Saudi Arabia",Saudi Sport 1
+https://ssh101.akamaized.net/hls/live/2043642/saudisport1/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Al Arabiya" group-title="News",Al Arabiya
+https://live.alarabiya.net/alarabiya/alarabiya.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Al Hadath" group-title="News",Al Hadath
+https://live.alarabiya.net/alarabiya/alhadath.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="MBC 1" group-title="Entertainment",MBC 1
+https://shahitv.com/live/mbc1.m3u8

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عداد المناسبات المطور 2026</title>
+    <style>
+        :root {
+            --gold: #f1c40f;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* لوحة التحكم العلوي */
+        .controls {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--glass);
+            margin-bottom: 40px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        input[type="datetime-local"] {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+            background: white;
+            color: #333;
+        }
+
+        label {
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* حاوية العدادات */
+        .timers-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .timer-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 30px;
+            width: 340px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+
+        .timer-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+
+        .timer-card h2 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            color: #ddd;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .countdown-grid {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(241, 196, 15, 0.3);
+        }
+
+        .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        /* زر المشاركة */
+        .btn-share {
+            margin-top: 40px;
+            padding: 15px 40px;
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-share:hover { background: var(--gold); color: #000; }
+
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <div class="control-group">
+            <label>موعد الاحتمال الأول:</label>
+            <input type="datetime-local" id="dateInput1" value="2026-03-20T00:00">
+        </div>
+        <div class="control-group">
+            <label>موعد الاحتمال الثاني:</label>
+            <input type="datetime-local" id="dateInput2" value="2026-03-21T00:00">
+        </div>
+    </div>
+
+    <h1>🌙 ترقب ليالي العيد السعيدة</h1>
+
+    <div class="timers-container">
+        <div class="timer-card">
+            <h2 id="title1">العد التنازلي الأول</h2>
+            <div class="countdown-grid">
+                <div class="unit"><span class="number" id="d1">00</span><span class="label">يوم</span></div>
+                <div class="unit"><span class="number" id="h1">00</span><span class="label">ساعة</span></div>
+                <div class="unit"><span class="number" id="m1">00</span><span class="label">دقيقة</span></div>
+                <div class="unit"><span class="number" id="s1">00</span><span class="label">ثانية</span></div>
+            </div>
+        </div>
+
+        <div class="timer-card">
+            <h2 id="title2">العد التنازلي الثاني</h2>
+            <div class="countdown-grid">
+                <div class="unit"><span class="number" id="d2">00</span><span class="label">يوم</span></div>
+                <div class="unit"><span class="number" id="h2">00</span><span class="label">ساعة</span></div>
+                <div class="unit"><span class="number" id="m2">00</span><span class="label">دقيقة</span></div>
+                <div class="unit"><span class="number" id="s2">00</span><span class="label">ثانية</span></div>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn-share" onclick="window.print()">تحويل الصفحة لـ PDF أو طباعتها 📄</button>
+
+    <script>
+        function updateTimer(inputId, prefix) {
+            const target = new Date(document.getElementById(inputId).value).getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+
+            if (diff <= 0) {
+                ['d', 'h', 'm', 's'].forEach(u => document.getElementById(u + prefix).innerText = "00");
+                return;
+            }
+
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+
+            document.getElementById('d' + prefix).innerText = d.toString().padStart(2, '0');
+            document.getElementById('h' + prefix).innerText = h.toString().padStart(2, '0');
+            document.getElementById('m' + prefix).innerText = m.toString().padStart(2, '0');
+            document.getElementById('s' + prefix).innerText = s.toString().padStart(2, '0');
+        }
+
+        // تحديث مستمر كل ثانية
+        setInterval(() => {
+            updateTimer('dateInput1', '1');
+            updateTimer('dateInput2', '2');
+        }, 1000);
+    </script>
+
+</body>
+</html>
